@@ -1,32 +1,15 @@
 local autocmd = vim.api.nvim_create_autocmd
 
 ----------------------------------------------------------------------------------------------------
--- ✂️  General Editing Behavior
-----------------------------------------------------------------------------------------------------
-
--- Disable auto-commenting on newline (removes 'c', 'r', and 'o' from formatoptions)
-autocmd("BufWinEnter", {
-    callback = function()
-        vim.cmd("set formatoptions-=cro")
-    end,
-})
-
--- Check for external file changes when entering a buffer/window
-autocmd("BufWinEnter", {
-    pattern = { "*" },
-    callback = function()
-        vim.cmd("checktime")
-    end,
-})
-
-----------------------------------------------------------------------------------------------------
 -- 🪟 UI / Window Management
 ----------------------------------------------------------------------------------------------------
 
 -- Automatically equalize window sizes when resizing Neovim
 autocmd("VimResized", {
     callback = function()
+        local tab = vim.api.nvim_get_current_tabpage()
         vim.cmd("tabdo wincmd =")
+        vim.api.nvim_set_current_tabpage(tab) -- tabdo leaves you on the last tab
     end,
 })
 
@@ -34,11 +17,10 @@ autocmd("VimResized", {
 -- 🔎 Visual Feedback
 ----------------------------------------------------------------------------------------------------
 
--- Highlight text on yank (copy)
-autocmd("TextYankPost", {
+-- Highlight text on yank (copy) and put (paste)
+autocmd({ "TextYankPost", "TextPutPost" }, {
     callback = function()
-        -- vim.highlight.on_yank({ higroup = "Visual", timeout = 40 })
-        vim.hl.on_yank({ higroup = "Visual", timeout = 40 })
+        vim.hl.hl_op({ higroup = "Visual", timeout = 40 })
     end,
 })
 

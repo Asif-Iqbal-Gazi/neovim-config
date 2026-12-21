@@ -69,7 +69,6 @@ init.lua
     ├── comment.lua             -- Commenting support
     ├── indentline.lua          -- Indentation guides
     ├── colorizer.lua           -- Color preview in code
-    ├── tmux-navigator.lua      -- Tmux window navigation
     ├── lazydev.lua             -- Lua development support
     ├── hardtime.lua            -- Vim muscle memory trainer
     └── venn.lua                -- ASCII diagram drawing

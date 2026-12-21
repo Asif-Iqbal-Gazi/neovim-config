@@ -41,7 +41,7 @@ end
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("my-lsp-attach", { clear = true }),
     callback = function(event)
-        local bufnr = vim.api.nvim_get_current_buf()
+        local bufnr = event.buf
         local client = vim.lsp.get_client_by_id(event.data.client_id)
 
         -- Keymap utility
@@ -77,7 +77,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         if client and client:supports_method("textDocument/inlayHint") then
             vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
             map("<leader>th", function()
-                vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr }), { bufnr })
+                vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
             end, "Toggle Inlay Hints")
         end
 
@@ -130,12 +130,6 @@ vim.diagnostic.config({
             [vim.diagnostic.severity.WARN] = "",
             [vim.diagnostic.severity.INFO] = "󰌶",
             [vim.diagnostic.severity.HINT] = "󰌶",
-        },
-        linehl = {
-            [vim.diagnostic.severity.ERROR] = "Error",
-            [vim.diagnostic.severity.WARN] = "Warn",
-            [vim.diagnostic.severity.INFO] = "Info",
-            [vim.diagnostic.severity.HINT] = "Hint",
         },
     },
 })

@@ -21,9 +21,8 @@ keymap("n", "<C-i>", "<C-i>", opts)
 --------------------------------------------------------------------------------
 -- 🪟 Window Navigation
 --------------------------------------------------------------------------------
--- Move between windows using Alt + hjkl
--- NOTE: tmux-navigator takes care of this for split windows but not for quickfix window)
--- NOTE: tmux-navigator takes care of this, with latest update)
+-- Move between windows: use the built-in <C-w>h/j/k/l (tmux panes: prefix + arrows).
+-- Optional Alt + hjkl shortcuts:
 -- keymap("n", "<A-h>", "<C-w>h", opts)
 -- keymap("n", "<A-j>", "<C-w>j", opts)
 -- keymap("n", "<A-k>", "<C-w>k", opts)
@@ -61,8 +60,7 @@ keymap({ "v", "o", "x" }, "<A-l>", "g_", opts)
 --------------------------------------------------------------------------------
 -- 🪶 Text Editing Quality of Life
 --------------------------------------------------------------------------------
--- Do not copy replaced text in visual paste
-keymap("x", "p", [["_dP]])
+-- Visual paste without overwriting the register: use built-in `P` (see :h v_P)
 
 -- Navigate by visual lines (e.g., with softwrap)
 -- keymap({ "n", "x" }, "j", "gj", opts)
