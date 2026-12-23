@@ -71,7 +71,8 @@ init.lua
     ├── colorizer.lua           -- Color preview in code
     ├── lazydev.lua             -- Lua development support
     ├── hardtime.lua            -- Vim muscle memory trainer
-    └── venn.lua                -- ASCII diagram drawing
+    ├── smear-cursor.lua        -- Cursor animation
+    └── penline.lua             -- ASCII/Unicode diagram drawing (Space t v)
 ```
 
 ---
