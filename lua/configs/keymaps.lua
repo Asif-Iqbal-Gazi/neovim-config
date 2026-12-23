@@ -22,14 +22,6 @@ keymap("n", "<C-i>", "<C-i>", opts)
 -- 🪟 Window Navigation
 --------------------------------------------------------------------------------
 -- Move between windows: use the built-in <C-w>h/j/k/l (tmux panes: prefix + arrows).
--- Optional Alt + hjkl shortcuts:
--- keymap("n", "<A-h>", "<C-w>h", opts)
--- keymap("n", "<A-j>", "<C-w>j", opts)
--- keymap("n", "<A-k>", "<C-w>k", opts)
--- keymap("n", "<A-l>", "<C-w>l", opts)
-
--- Switch between alternate buffers using Alt+Tab
-keymap("n", "<A-tab>", "<c-6>", opts)
 
 --------------------------------------------------------------------------------
 -- 🔎 Navigation + Centering
@@ -45,14 +37,6 @@ keymap("n", "<C-d>", "<C-d>zz", opts)
 keymap("n", "<C-u>", "<C-u>zz", opts)
 keymap("n", "<C-f>", "<C-f>zz", opts)
 keymap("n", "<C-b>", "<C-b>zz", opts)
-
---------------------------------------------------------------------------------
--- 🖱️ Visual Mode Improvements
---------------------------------------------------------------------------------
-
--- Move to start/end of visual line with Alt+h/l
-keymap({ "v", "o", "x" }, "<A-h>", "^", opts)
-keymap({ "v", "o", "x" }, "<A-l>", "g_", opts)
 
 --------------------------------------------------------------------------------
 -- 🪶 Text Editing Quality of Life
