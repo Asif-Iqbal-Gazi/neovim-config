@@ -1,6 +1,6 @@
 # 🛠️ My Neovim Config
 
-A modular and minimal Neovim configuration tailored for performance, modern UX, and power-user features — all built on top of Neovim **0.12+**.
+A modular and minimal Neovim configuration tailored for performance, modern UX, and power-user features — all built on top of Neovim **0.13+**.
 
 > ✨ Designed for developers who want clarity, speed, and control.
 
@@ -8,27 +8,48 @@ A modular and minimal Neovim configuration tailored for performance, modern UX, 
 
 ## 📦 Requirements
 
-Before using this config, make sure the following are installed:
+Install these before the first launch.
 
-### 🧠 Neovim
-- Version: **0.12.0 or higher**
-- [Installation guide](https://github.com/neovim/neovim/wiki/Installing-Neovim)
+| Requirement | Used for |
+|---|---|
+| Neovim **0.13 or newer** | the config uses 0.13 features and fails to start on 0.12 |
+| `git`, `curl`, `tar`, `unzip`, `gzip` | downloading plugins, servers and tools |
+| A C compiler | building treesitter parsers |
+| Node.js (current LTS) and `npm` | HTML, JSON and TypeScript servers, `prettierd` |
+| `ripgrep`, `fzf` | searching |
+| A [Nerd Font](https://www.nerdfonts.com/), selected in your terminal | icons |
+| `wl-clipboard` or `xclip` (Linux only) | system clipboard |
 
-### 🔍 Dependencies
-These are required for some plugins to work correctly:
-
-- [ripgrep](https://github.com/BurntSushi/ripgrep): for fast file searching
-- [fzf](https://github.com/junegunn/fzf): fuzzy finder engine
-
-You can install both via your package manager. Example (for macOS with Homebrew):
+**macOS** (Homebrew):
 
 ```sh
-brew install ripgrep fzf
+xcode-select --install   # C compiler and git
+brew install neovim ripgrep fzf node
+brew install --cask font-jetbrains-mono-nerd-font
 ```
-Or on Ubuntu:
+
+**Ubuntu**:
+
 ```sh
-sudo apt install ripgrep fzf
+sudo apt install git curl tar unzip gzip build-essential ripgrep fzf wl-clipboard
 ```
+
+Ubuntu's own Neovim and Node.js packages may be too old. Install Neovim from the
+[official releases](https://github.com/neovim/neovim/releases) and a current
+Node.js LTS from [nodejs.org](https://nodejs.org/).
+
+### Optional languages
+
+These need their own toolchain, so they are not installed automatically. Install
+the requirement, then run the command inside Neovim. The server is enabled as
+soon as it is installed.
+
+| Language | Requirement | Command |
+|---|---|---|
+| Rust | [rustup](https://rustup.rs/) (provides `cargo`) | `:MasonInstall rust-analyzer` |
+| Java | JDK 21 or newer, `python3` | `:MasonInstall jdtls` |
+| Python type checking and completion | Node.js | `:MasonInstall pyright` |
+
 ---
 
 ## 🧾 File Structure Overview
@@ -83,7 +104,8 @@ init.lua
 ```sh
 git clone https://github.com/Asif-Iqbal-Gazi/neovim-config.git ~/.config/nvim
 ```
-2. Open Neovim. Plugins will be automatically installed via `lazy.nvim` on launch.
+2. Open Neovim. Plugins, language servers and parsers download on the first launch.
+   Wait for them to finish, then restart. `:checkhealth` reports anything missing.
 ```sh
 nvim
 ```
