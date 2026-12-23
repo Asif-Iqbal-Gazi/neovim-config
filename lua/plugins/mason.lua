@@ -6,7 +6,8 @@ local M = {
 }
 
 -- Define servers outside of the function
-local servers = { "html", "clangd", "lua_ls", "jsonls", "ts_ls", "ruff", "jdtls", "rust_analyzer" }
+-- Only servers that need no Java, Rust or Go toolchain. Others can be added with :Mason.
+local servers = { "html", "clangd", "lua_ls", "jsonls", "ts_ls", "ruff" }
 
 -- Non-LSP tools (formatters + treesitter CLI). mason-lspconfig's
 -- ensure_installed only handles LSP servers, so these are installed
@@ -31,9 +32,8 @@ function M.config()
 
     mason_lspconfig.setup({
         ensure_installed = servers,
-        -- We enable servers ourselves via vim.lsp.enable() in configs/lsp.lua,
-        -- so don't let mason-lspconfig also auto-enable them (avoids double-enable).
-        automatic_enable = false,
+        -- Enable every server installed through Mason, including ones added by hand
+        automatic_enable = true,
     })
 
     -- Ensure non-LSP tools are installed (idempotent, runs once the registry loads).

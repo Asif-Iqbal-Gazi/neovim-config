@@ -46,7 +46,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         -- Keymap utility
         local function map(keys, cmd, desc, mode)
-            vim.keymap.set(mode or "n", keys, cmd, { buffer = bufnr, desc = desc })
+            vim.keymap.set(mode or "n", keys, cmd, { buf = bufnr, desc = desc })
         end
 
         -- Code Navigation
@@ -91,13 +91,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
             local highlight_group = vim.api.nvim_create_augroup("my-lsp-highlight", { clear = false })
 
             vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
-                buffer = bufnr,
+                buf = bufnr,
                 group = highlight_group,
                 callback = vim.lsp.buf.document_highlight,
             })
 
             vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
-                buffer = bufnr,
+                buf = bufnr,
                 group = highlight_group,
                 callback = vim.lsp.buf.clear_references,
             })
@@ -106,7 +106,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 group = vim.api.nvim_create_augroup("my-lsp-detach", { clear = true }),
                 callback = function(event2)
                     vim.lsp.buf.clear_references()
-                    vim.api.nvim_clear_autocmds({ group = "my-lsp-highlight", buffer = event2.buf })
+                    vim.api.nvim_clear_autocmds({ group = "my-lsp-highlight", buf = event2.buf })
                 end,
             })
         end
@@ -144,5 +144,6 @@ vim.lsp.config("*", {
 
 -- List of language servers to enable
 -- Note: prettierd and shfmt are formatters (handled by conform.nvim), not LSP servers
-local servers = { "html", "clangd", "lua_ls", "jsonls", "ts_ls", "jdtls", "ruff", "rust_analyzer" }
+-- Servers installed with :Mason are enabled automatically (see plugins/mason.lua)
+local servers = { "html", "clangd", "lua_ls", "jsonls", "ts_ls", "ruff" }
 vim.lsp.enable(servers)
