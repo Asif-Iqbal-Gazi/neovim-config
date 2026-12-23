@@ -49,9 +49,6 @@ keymap("n", "<C-b>", "<C-b>zz", opts)
 --------------------------------------------------------------------------------
 -- 🖱️ Visual Mode Improvements
 --------------------------------------------------------------------------------
--- Stay in visual mode when indenting
-keymap("v", "<", "<gv", opts)
-keymap("v", ">", ">gv", opts)
 
 -- Move to start/end of visual line with Alt+h/l
 keymap({ "v", "o", "x" }, "<A-h>", "^", opts)
