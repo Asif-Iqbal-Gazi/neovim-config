@@ -21,7 +21,7 @@ local M = {
         formatters_by_ft = {
             css = { "prettierd" },
             html = { "prettierd" },
-            javascript = { "prettierd", "prettier", stop_after_first = true },
+            javascript = { "prettierd" },
             javascriptreact = { "prettierd" },
             json = { "prettierd" },
             lua = { "stylua" },
