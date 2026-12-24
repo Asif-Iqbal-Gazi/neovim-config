@@ -3,7 +3,7 @@ local M = {
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
         options = {
-            theme = "catppuccin-nvim",
+            theme = "auto",
             ignore_focus = { "NvimTree" },
             globalstatus = true,
             component_separators = { left = "", right = "" },

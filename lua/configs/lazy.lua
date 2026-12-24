@@ -17,7 +17,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
     spec = LAZY_PLUGIN_SPEC,
-    install = { colorscheme = { "catppuccin-nvim", "default" } },
+    install = { colorscheme = { "catppuccin", "default" } },
     ui = {
         border = "rounded",
         icons = {
