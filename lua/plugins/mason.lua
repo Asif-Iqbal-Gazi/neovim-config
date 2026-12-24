@@ -2,6 +2,8 @@ local M = {
     "mason-org/mason-lspconfig.nvim",
     dependencies = {
         "mason-org/mason.nvim",
+        -- server definitions (lsp/*.lua) for vim.lsp.config
+        "neovim/nvim-lspconfig",
     },
 }
 
@@ -33,7 +35,8 @@ function M.config()
     mason_lspconfig.setup({
         ensure_installed = servers,
         -- Enable every server installed through Mason, including ones added by hand
-        automatic_enable = true,
+        -- stylua is run as a formatter by conform, not as a language server
+        automatic_enable = { exclude = { "stylua" } },
     })
 
     -- Ensure non-LSP tools are installed (idempotent, runs once the registry loads).
