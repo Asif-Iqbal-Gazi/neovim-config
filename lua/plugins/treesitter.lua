@@ -1,9 +1,10 @@
 local M = {
     "nvim-treesitter/nvim-treesitter",
-    branch = "main", -- the rewrite; master is frozen. Requires Nvim 0.12+
-    event = { "BufReadPost", "BufNewFile" },
-    cmd = { "TSInstall", "TSUpdate", "TSUninstall" }, -- main-branch commands
+    branch = "main", -- the rewrite; master is frozen
+    lazy = false, -- upstream does not support lazy-loading
     build = ":TSUpdate",
+    -- puts Mason's bin directory, and so `tree-sitter`, on PATH
+    dependencies = { "mason-org/mason-lspconfig.nvim" },
 }
 
 -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
@@ -36,8 +37,14 @@ local ensure_installed = {
 -- Mason may still be downloading. Run `install` once the command exists.
 local function when_cli_ready(install)
     if vim.fn.executable("tree-sitter") == 1 then return install() end
-    require("mason-registry"):on("package:install:success", vim.schedule_wrap(function(pkg)
+    local registry = require("mason-registry")
+    registry:on("package:install:success", vim.schedule_wrap(function(pkg)
         if pkg.name == "tree-sitter-cli" then install() end
+    end))
+    registry:on("package:install:failed", vim.schedule_wrap(function(pkg)
+        if pkg.name == "tree-sitter-cli" then
+            vim.notify("tree-sitter-cli failed to install, so no parsers were built. See :MasonLog", vim.log.levels.WARN)
+        end
     end))
 end
 
@@ -66,10 +73,6 @@ function M.config()
     when_cli_ready(function()
         require("nvim-treesitter").install(ensure_installed):await(vim.schedule_wrap(attach_loaded))
     end)
-
-    -- A buffer already open when this plugin lazy-loads won't fire a fresh
-    -- FileType event, so attach to any loaded buffers now.
-    attach_loaded()
 end
 
 return M
