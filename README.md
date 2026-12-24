@@ -54,46 +54,35 @@ soon as it is installed.
 
 ## 🧾 File Structure Overview
 
-```lua
+```
 init.lua
-├── launch.lua                  -- Bootstraps plugin manager and essential setup
+lua/
+├── launch.lua                  -- Collects the plugin specs
 ├── configs/
 │   ├── options.lua             -- Core Neovim options
 │   ├── keymaps.lua             -- Global key mappings
 │   ├── autocmds.lua            -- Auto commands
-│   ├── lsp.lua                 -- LSP and diagnostics configuration
-│   ├── lazy.lua                -- Lazy.nvim plugin manager configuration
-│   └── icons.lua               -- Icon definitions used across plugins
-├── lsp/
-│   ├── clangd.lua              -- C/C++
-│   ├── html.lua                -- HTML
-│   ├── jdtls.lua               -- Java
-│   ├── jsonls.lua              -- JSON
-│   ├── lua_ls.lua              -- Lua
-│   ├── ruff.lua                -- Python
-│   ├── rust_analyzer.lua       -- Rust
-│   └── ts_ls.lua               -- TypeScript/JavaScript
+│   ├── colorscheme.lua         -- Built-in Catppuccin, transparent
+│   ├── lsp.lua                 -- LSP and diagnostics
+│   ├── lazy.lua                -- lazy.nvim setup
+│   └── icons.lua               -- Icon definitions
 └── plugins/
-    ├── colorscheme.lua         -- Theme and colorscheme (Catppuccin)
-    ├── lualine.lua             -- Statusline setup
-    ├── treesitter.lua          -- Syntax highlighting and parsing
-    ├── conform.lua             -- Code formatting
-    ├── oil.lua                 -- File explorer (alternative to NvimTree)
-    ├── mason.lua               -- LSP server installer
-    ├── whichkey.lua            -- Keymap discovery
-    ├── showkeys.lua            -- Key press feedback
-    ├── blink-cmp.lua           -- Completion engine
-    ├── fzf.lua                 -- Fuzzy finding via fzf-lua
-    ├── autopairs.lua           -- Auto-close brackets/quotes
-    ├── navic.lua               -- Breadcrumb nav for LSP
-    ├── breadcrumbs.lua         -- Enhanced winbar breadcrumbs
-    ├── comment.lua             -- Commenting support
-    ├── indentline.lua          -- Indentation guides
+    ├── autopairs.lua           -- Auto-close brackets and quotes
+    ├── blink-cmp.lua           -- Completion
     ├── colorizer.lua           -- Color preview in code
+    ├── conform.lua             -- Formatting
+    ├── dropbar.lua             -- Breadcrumbs in the winbar
+    ├── fzf.lua                 -- Fuzzy finding
+    ├── hardtime.lua            -- Vim habit trainer
+    ├── indentline.lua          -- Indentation guides
     ├── lazydev.lua             -- Lua development support
-    ├── hardtime.lua            -- Vim muscle memory trainer
-    ├── smear-cursor.lua        -- Cursor animation
-    └── penline.lua             -- ASCII/Unicode diagram drawing (Space t v)
+    ├── lualine.lua             -- Statusline
+    ├── mason.lua               -- Server and tool installer, nvim-lspconfig
+    ├── oil.lua                 -- File explorer
+    ├── penline.lua             -- ASCII/Unicode diagram drawing (Space t v)
+    ├── showkeys.lua            -- Key press display
+    ├── treesitter.lua          -- Parsing and highlighting
+    └── whichkey.lua            -- Keymap discovery
 ```
 
 ---
