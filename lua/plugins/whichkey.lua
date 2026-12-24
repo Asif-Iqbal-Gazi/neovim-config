@@ -45,7 +45,6 @@ local M = {
             { "<leader>ah", "<cmd>-tabmove<CR>",                          desc = "Move Left" },
             { "<leader>al", "<cmd>+tabmove<CR>",                          desc = "Move Right" },
 
-            { "<leader>T",  group = "Treesitter" },
         },
     },
 }
