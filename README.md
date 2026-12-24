@@ -20,12 +20,12 @@ Install these before the first launch.
 | A [Nerd Font](https://www.nerdfonts.com/), selected in your terminal | icons |
 | `wl-clipboard` or `xclip` (Linux only) | system clipboard |
 
-**macOS** (Homebrew):
+**macOS**: `xcode-select --install` installs Apple's Command Line Tools, which
+provide the C compiler and `git`. The rest comes from [Homebrew](https://brew.sh/):
 
 ```sh
-xcode-select --install   # C compiler and git
-brew install neovim ripgrep fzf node
-brew install --cask font-jetbrains-mono-nerd-font
+xcode-select --install
+brew install neovim ripgrep fzf
 ```
 
 **Ubuntu**:
@@ -34,9 +34,24 @@ brew install --cask font-jetbrains-mono-nerd-font
 sudo apt install git curl tar unzip gzip build-essential ripgrep fzf wl-clipboard
 ```
 
-Ubuntu's own Neovim and Node.js packages may be too old. Install Neovim from the
-[official releases](https://github.com/neovim/neovim/releases) and a current
-Node.js LTS from [nodejs.org](https://nodejs.org/).
+Ubuntu's own Neovim package may be too old. Install Neovim from the
+[official releases](https://github.com/neovim/neovim/releases).
+
+**Node.js** (both systems): install [nvm](https://github.com/nvm-sh/nvm#installing-and-updating),
+open a new shell, then:
+
+```sh
+nvm install --lts
+```
+
+Start `nvim` from a shell where nvm is loaded, so that `node` is on its `PATH`.
+
+**Font**: installing a [Nerd Font](https://www.nerdfonts.com/font-downloads) is
+not enough, your terminal also has to use it. Download one (for example
+JetBrainsMono), install the font files, then select it in the terminal's settings:
+
+- macOS Terminal: Settings → Profiles → Text → Font → Change
+- Ubuntu Terminal: Preferences → your profile → Custom font
 
 ### Optional languages
 
