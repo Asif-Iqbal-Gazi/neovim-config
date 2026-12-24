@@ -37,31 +37,6 @@ autocmd("FileType", {
     end,
 })
 
--- Close specific plugin/special buffers with `q`
--- Optional: remove if using plugin-specific setups that already map `q`
-autocmd("FileType", {
-    pattern = {
-        "netrw",
-        "Jaq",
-        "qf",
-        "git",
-        "help",
-        "man",
-        "lspinfo",
-        "oil",
-        "spectre_panel",
-        "lir",
-        "DressingSelect",
-        "tsplayground",
-    },
-    callback = function()
-        vim.cmd([[
-      nnoremap <silent> <buffer> q :close<CR>
-      set nobuflisted
-    ]])
-    end,
-})
-
 ----------------------------------------------------------------------------------------------------
 -- ⛔ Optional / Commented
 ----------------------------------------------------------------------------------------------------

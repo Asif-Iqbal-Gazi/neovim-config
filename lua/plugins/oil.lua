@@ -9,6 +9,9 @@ local M = {
 	---@type oil.SetupOpts
 	opts = {
 		view_options = { show_hidden = true },
+		keymaps = {
+			["q"] = { "actions.close", mode = "n" },
+		},
 	},
 	keys = {
 		{ "-", "<cmd>Oil --float<cr>", desc = "Open Parent Directory in Oil" },
