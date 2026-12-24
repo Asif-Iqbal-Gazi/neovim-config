@@ -62,13 +62,13 @@ lua/
 │   ├── options.lua             -- Core Neovim options
 │   ├── keymaps.lua             -- Global key mappings
 │   ├── autocmds.lua            -- Auto commands
-│   ├── colorscheme.lua         -- Built-in Catppuccin, transparent
 │   ├── lsp.lua                 -- LSP and diagnostics
 │   ├── lazy.lua                -- lazy.nvim setup
 │   └── icons.lua               -- Icon definitions
 └── plugins/
     ├── autopairs.lua           -- Auto-close brackets and quotes
     ├── blink-cmp.lua           -- Completion
+    ├── colorscheme.lua         -- Catppuccin theme
     ├── colorizer.lua           -- Color preview in code
     ├── conform.lua             -- Formatting
     ├── dropbar.lua             -- Breadcrumbs in the winbar
