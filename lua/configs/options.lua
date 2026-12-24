@@ -42,6 +42,9 @@ opt.signcolumn = "yes" -- Always show sign column
 -- Fill characters
 opt.fillchars = { eob = " " } -- Remove ~ at end of buffer
 
+-- GUI
+opt.termguicolors = true -- Enable true color support
+
 -- Scroll offset
 opt.scrolloff = 10 -- Minimum lines above/below cursor
 
@@ -85,7 +88,9 @@ vim.o.winborder = "rounded" -- Rounded borders for floating windows
 
 -- Experimental built-in message/cmdline UI (no "Press ENTER" prompts). See :h ui2
 -- Wrapped in pcall so the config still loads if the module changes upstream.
-pcall(function() require("vim._core.ui2").enable({}) end)
+pcall(function()
+	require("vim._core.ui2").enable({})
+end)
 --vim.o.winhighlight = "Normal:Normal,FloatBorder:FloatBorder" -- Cleaner float UI (optional)
 
 --------------------------------------------------------------------------------
@@ -117,9 +122,9 @@ opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.opt.foldenable = true        -- Enable folding by default
-vim.opt.foldlevel = 99           -- Open all folds by default
-vim.opt.foldlevelstart = 99      -- Start with all folds open
+vim.opt.foldenable = true -- Enable folding by default
+vim.opt.foldlevel = 99 -- Open all folds by default
+vim.opt.foldlevelstart = 99 -- Start with all folds open
 
 --------------------------------------------------------------------------------
 -- 💾 Files & Backups
