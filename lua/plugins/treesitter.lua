@@ -25,6 +25,11 @@ local ensure_installed = {
     "python",
     "markdown",
     "markdown_inline",
+    "typescript",
+    "tsx",
+    "yaml",
+    "toml",
+    "go",
 }
 
 function M.config()
